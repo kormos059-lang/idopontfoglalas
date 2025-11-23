@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Fodrász időpontfoglalás</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 40px;
+}
+.container {
+    max-width: 400px;
+    margin: auto;
+}
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Fodrász időpontfoglalás</h2>
+
+    <label>Dátum</label>
+    <input type="date" id="date">
+
+    <label>Időpont</label>
+    <select id="time">
+        <option value="09:00">09:00</option>
+        <option value="10:00">10:00</option>
+        <option value="11:00">11:00</option>
+        <option value="12:00">12:00</option>
+        <option value="13:00">13:00</option>
+        <option value="14:00">14:00</option>
+        <option value="15:00">15:00</option>
+        <option value="16:00">16:00</option>
+    </select>
+
+    <label>Név</label>
+    <input type="text" id="name">
+
+    <label>Telefonszám</label>
+    <input type="text" id="phone">
+
+    <button onclick="book()">Foglalás</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+let bookings = [];
+
+function book() {
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    if (!date || !name || !phone) {
+        document.getElementById("msg").innerHTML = "Minden mező kötelező!";
+        return;
+    }
+
+    let exists = bookings.find(b => b.date === date && b.time === time);
+    if (exists) {
+        document.getElementById("msg").innerHTML = "Ez az időpont már foglalt!";
+        return;
+    }
+
+    bookings.push({ date, time, name, phone });
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    document.getElementById("msg").innerHTML = "Sikeres foglalás!";
+}
+
+window.onload = () => {
+    let saved = localStorage.getItem("bookings");
+    if (saved) bookings = JSON.parse(saved);
+}
+</script>
+</body>
+</html>
